@@ -1,0 +1,45 @@
+# ===========================================================================
+#  Was NICHT ins öffentliche Repository gehört
+# ===========================================================================
+
+# --- Fremdes Urheberrecht: darf nicht weitergegeben werden -----------------
+# Die Testlieder sind Mitschnitte kommerzieller Aufnahmen (Radiohead, Beethoven
+# und andere). Sie dienen nur dem Messen auf dem eigenen Rechner. Ihre Tempi und
+# Tonarten stehen in test/werkzeuge/lieder.py – das sind Messdaten, keine Musik.
+test/*.wav
+test/*.mp3
+test/*.m4a
+test/*.flac
+test/*.wma
+test/*.truth.txt
+
+# Wahrnehmungstäuschungen im Stil von Akiyoshi Kitaoka, als Vorlage gesammelt.
+# Die Szenen der Seite sind Nachbauten der Wirkprinzipien, nicht diese Bilder.
+illusionsBilder/
+
+# --- Baustände und Zwischendateien ----------------------------------------
+build/
+!build/.gitkeep
+# Baustand von build_webapp.ps1. Die Demo-Fassung derselben Datei liegt in
+# demo/index.html und wird eingecheckt (Quelle fuer GitHub Pages).
+# Achtung: In .gitignore sind Kommentare nur am Zeilenanfang erlaubt - ein '#'
+# hinter dem Muster gehoert zum Muster und die Regel greift dann nicht.
+dist/webapp/beat-visualizer.html
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+
+# --- Einstellungen und Messprotokolle des jeweiligen Rechners -------------
+beatbridge.ini
+*.log
+*.wav.txt
+
+# --- Betriebssystem und Werkzeuge -----------------------------------------
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
+~$*

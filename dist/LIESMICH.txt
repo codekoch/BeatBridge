@@ -1,0 +1,122 @@
+﻿BeatBridge – Beat, MIDI-Clock und Tonart aus dem Systemton
+===========================================================
+
+Was das Programm macht
+----------------------
+BeatBridge hört mit, was auf diesem Rechner gerade abgespielt wird – Spotify,
+YouTube, DJ-Software, gleich was – und erkennt daraus in Echtzeit:
+
+  * Tempo und Schlagphase (auch wenn die Bassdrum zwischendurch aussetzt),
+  * die Tonart,
+  * Kick, Snare und Hi-Hat einzeln,
+  * Wechsel zwischen Strophe, Refrain, Break.
+
+Daraus macht es zweierlei: Es sendet eine MIDI-Clock (24 Impulse je Viertel) an
+ein angeschlossenes Gerät, und es treibt einen Visualizer im Browser an.
+
+Es wird nichts mitgeschnitten und nichts ins Netz geschickt.
+
+
+Starten
+-------
+Doppelklick auf BeatBridge.exe. Mehr ist nicht nötig – es gibt keine
+Installation, und es wird nichts in der Registrierung geändert.
+
+Beim ersten Start meldet sich Windows womöglich mit "Der Computer wurde durch
+Windows geschützt". Das liegt daran, dass die Datei nicht digital signiert ist,
+nicht daran, dass etwas gefunden wurde. Über "Weitere Informationen" und dann
+"Trotzdem ausführen" geht es weiter.
+
+Es öffnet sich ein kleines schwarzes Fenster mit einer Statuszeile und
+zusätzlich der Browser mit dem Visualizer. Das schwarze Fenster muss offen
+bleiben – es ist das eigentliche Programm.
+
+Wenn nichts erkannt wird: Es muss wirklich Ton laufen. BeatBridge nimmt das
+Standard-Wiedergabegerät von Windows ab; läuft der Ton über ein anderes Gerät,
+muss dieses in den Windows-Soundeinstellungen als Standard gesetzt werden.
+
+
+Der Visualizer
+--------------
+Die Seite läuft unter http://127.0.0.1:8750/ und wird vom Programm selbst
+ausgeliefert. Sie ist zugleich die Bedienoberfläche:
+
+  * Rechts oben lassen sich Szene, Empfindlichkeit und MIDI einstellen.
+  * "Puls-Versatz" verschiebt das Pulsieren der Grafik gegen den Ton, falls
+    Bild und Klang auseinanderlaufen (Lautsprecher, Bildschirmverzögerung).
+  * Vollbild über den Knopf oder die Taste F.
+  * Pfeiltasten wechseln die Szene, die Leertaste fixiert das MIDI-Tempo.
+
+Der Browser darf geschlossen werden; die MIDI-Clock läuft weiter.
+
+
+MIDI
+----
+Gesucht wird ein Ausgang, dessen Name "UM-ONE" enthält. Ist keiner da, nimmt
+das Programm den ersten vorhandenen Ausgang und schreibt die Liste aller
+Ausgänge in das schwarze Fenster.
+
+Welcher genommen werden soll, lässt sich im Browser-Fenster einstellen: unter
+"BeatBridge: MIDI-Clock & Tonart" stehen zwei Auswahlfelder – eines für die
+Clock, eines für die Grundton-Ausgabe an den Deluge. Der Wechsel wirkt sofort.
+Mit "Als Starteinstellung speichern" gilt die Wahl auch beim nächsten Start.
+
+In beatbridge.ini steht derselbe Wert unter [midi] ausgang; dort genügt ein Teil
+des Namens. Alle Ausgänge anzeigen:
+
+    BeatBridge.exe --ports
+
+Tasten im schwarzen Fenster:
+
+    Leertaste  Tempo fixieren / lösen (dann wird nur noch Drift nachgeführt)
+    m          MIDI-Clock an / aus
+    + / -      Clock um 5 ms früher / später (Latenz des Empfängers)
+    j          Jitter-Statistik
+    d          Grundton der Tonart erneut senden
+    t          Lernnote senden (für den Synthstrom Deluge)
+    o          Oktave der gesendeten Note umschalten
+    s          Einstellungen speichern
+    r          Takterkennung zurücksetzen
+    h          Hilfe
+    q          Beenden
+
+
+Synthstrom Deluge (wer einen hat)
+---------------------------------
+BeatBridge kann den Grundton der erkannten Tonart an einen Deluge mit
+Community-Firmware schicken, damit dessen Skala mitwandert. Dafür ist am Gerät
+einmalig nötig:
+
+  1. SETTINGS > MIDI > CMD > TRANSPOSE wählen, LEARN gedrückt halten und im
+     Programm die Taste t drücken (sendet eine Lernnote). Der Deluge lernt
+     dabei den ganzen Kanal, nicht die einzelne Note.
+  2. SETTINGS > MIDI > TRANSPOSE auf CHROMATIC stellen. Bei IN-SCALE werden
+     tonleiterfremde Noten ignoriert.
+
+Gesendet wird erst, wenn die Tonart sicher genug erkannt ist (Standard 80 %),
+denn ein Grundtonwechsel schneidet am Deluge laufende Noten ab.
+
+
+Einstellungen
+-------------
+Beim ersten Start entsteht beatbridge.ini neben der Programmdatei. Sie ist
+kommentiert und lässt sich mit jedem Texteditor ändern; danach das Programm neu
+starten. Liegt BeatBridge.exe in einem geschützten Ordner (etwa unter
+"Programme"), werden die Einstellungen stattdessen unter
+%APPDATA%\BeatBridge abgelegt. Welcher Pfad gilt, steht beim Start in der
+zweiten Zeile.
+
+Damit lässt sich das Programm auch auf einem USB-Stick mitnehmen: Programm und
+Einstellungen bleiben beisammen.
+
+
+Voraussetzungen und Grenzen
+---------------------------
+  * Windows 10 oder 11, 64 Bit. Sonst ist nichts zu installieren.
+  * Gelauscht wird nur auf 127.0.0.1, also nur vom eigenen Rechner aus
+    erreichbar. Eine Freigabe in der Firewall ist nicht nötig.
+  * Belegt ein anderes Programm das Wiedergabegerät für sich allein
+    (Exclusive Mode), kommt kein Signal an; das meldet BeatBridge beim Start.
+  * Bei Musik im Dreiertakt und bei langsamen Stücken rastet die Erkennung
+    gelegentlich auf dem doppelten Tempo ein. Das läuft synchron mit, ist aber
+    doppelt so schnell.

@@ -1,0 +1,41 @@
+# Veroeffentlicht die WebApp aus demo/ als GitHub Pages.
+#
+# Warum die fertige Datei eingecheckt wird und nicht hier gebaut:
+# Das Bauen braucht Emscripten (ueber ein Gigabyte SDK) und PowerShell-Skripte fuer
+# Windows. Das in einem Linux-Runner nachzubilden waere viel Aufwand fuer eine Datei,
+# die build_webapp.ps1 in Sekunden erzeugt. demo/index.html wird deshalb beim Bauen
+# mitgeschrieben und eingecheckt - eine Datei, kein Bauschritt.
+name: Demo veroeffentlichen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'demo/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Nur ein Lauf gleichzeitig; ein neuer ersetzt einen wartenden.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo
+      - id: deployment
+        uses: actions/deploy-pages@v4
