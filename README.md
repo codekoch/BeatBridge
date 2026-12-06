@@ -3,6 +3,8 @@
 **[→ Demo im Browser ausprobieren](https://codekoch.github.io/BeatBridge/)**
 (Chrome oder Edge; Mikrofon, eigene Audiodatei oder eingebauter Demo-Beat)
 
+![Die WebApp mit der Sog-Spirale und der Bedienoberfläche](docs/bilder/bedienung.jpg)
+
 Echtzeit-Takterkennung, MIDI-Clock, Tonarterkennung und ein WebGL-Visualizer mit rund
 70 Szenenfamilien – in zwei Ausgabeformen, die **dieselbe Analyse** benutzen:
 
@@ -30,6 +32,11 @@ jede Verbesserung wirkt damit in beiden Formen.
   Wahrnehmungstäuschungen; Szenenwechsel als optischer Fluss-Morph nach Horn–Schunck.
 * **Deluge-Anbindung**: sendet den erkannten Grundton als TRANSPOSE-Befehl an einen
   Synthstrom Deluge.
+
+| | |
+| :-: | :-: |
+| ![Szenenwechsel als Fluss-Morph](docs/bilder/morph.jpg) | ![Doom-Zitat mit Raycasting](docs/bilder/doom.jpg) |
+| Szenenwechsel als optischer Fluss-Morph: die weichende Szene fließt über 24 Schläge in die neue | Raycasting-Zitat mit Nukage-Boden, Wandpaneelen und Lichtstufen – wie die Vorlage von 1993 |
 
 Jede Änderung an der Analyse wird gemessen, nicht geschätzt. Die Messwerte und die
 Begründung jeder Entscheidung stehen in `docs/stufe1_messwerte.md`; `CLAUDE.md`
