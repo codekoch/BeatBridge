@@ -221,7 +221,7 @@ Abschnitt 18 der Messwerte nennt auch die taktgekoppelte Sperrzeit, die daran sc
 - Mittelung ≈ 15 s (α = max(0,006; 1/(n+1))). Nach > 2 s Stille zurücksetzen (neues Lied).
 
 **In der exe geändert – zweistufige Mittelung (aus dem Vorgängerprojekt Audio2Midi):**
-`C:\Users\olafk\OneDrive - aeg-kaarst.org\Projekte\Audio2Midi`, Datei
+Das Vorgängerprojekt Audio2Midi (nicht in diesem Repository), Datei
 `realtime_bpm_key_midiclock.py` (Konstante `KEY_EMA_SEC`, Zeilen um 1481) löst genau die
 Frage „wird die Tonart über das Lied hinweg sicherer?“ so:
 
