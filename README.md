@@ -355,10 +355,14 @@ keine Sperren und keine Speicheranforderungen pro Block.
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE).
+Der Code steht unter MIT – siehe [LICENSE](LICENSE). **Ausnahme:** Das standardmäßig
+benutzte Tonartprofil (24 Zahlen in `src/dsp/key_detector.cpp`) stammt aus
+[ifeelvoid/keyfinder](https://github.com/ifeelvoid/keyfinder), ist aus den Annotationen
+GiantSteps+ und GiantSteps-MTG abgeleitet und steht unter
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Quellen, Urheber und wie
+man es entfernt: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Die Takterkennung folgt dem Verfahren von **BTrack** (Adam Stark, Queen Mary University
-of London), ist aber eigenständig umgesetzt. Die Idee, die Stimmung des Stücks zu
-bestimmen, kam von `ifeelvoid/keyfinder` (MIT); dessen Tonartprofile wurden **nicht**
-übernommen, weil sie laut der dortigen `CREDITS.txt` aus CC-BY-SA-Daten abgeleitet sind.
-Die FFT ist selbst geschrieben, es sind keine weiteren Fremdbibliotheken eingebunden.
+of London). Die Idee, die Stimmung des Stücks zu bestimmen, kam von
+`ifeelvoid/keyfinder` (Code dort MIT). Die FFT ist selbst geschrieben; die exe bindet nur
+Windows-eigene Bibliotheken ein.

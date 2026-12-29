@@ -941,11 +941,10 @@ koppeln. Die Bausteine dafür liegen alle vor.
 | `[analyse] kadenz` | 0 | Gewicht der Akkordfolge in Prozent |
 
 **Zur Lizenz des Profils 1:** Der Code des Projekts `ifeelvoid/keyfinder` steht unter MIT,
-die Profilwerte sind laut dessen `CREDITS.txt` aber aus CC-BY-SA-4.0-Daten abgeleitet. Der
-Nutzer verteilt die exe nur auf seine eigenen Rechner; ShareAlike greift erst bei
-Weitergabe an Dritte, deshalb ist das hier unkritisch (seine Entscheidung vom 1.12.2026).
-**Vor einer Weitergabe der exe genügt `tonartprofil=0`** – dann sind keine fremden Daten
-mehr enthalten, um den Preis von zwei Liedern.
+die Profilwerte sind laut dessen `CREDITS.txt` aber aus CC-BY-SA-4.0-Daten abgeleitet.
+Seit der Veröffentlichung auf GitHub (6.12.2026) sind sie weitergegeben; sie stehen
+deshalb unter CC BY-SA 4.0 und sind in `THIRD-PARTY-NOTICES.md` mit Quelle und Urhebern
+gekennzeichnet (Entscheidung vom 29.12.2026). `tonartprofil=0` schaltet sie nur ab.
 
 ### Endstand
 

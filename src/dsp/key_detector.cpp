@@ -16,11 +16,10 @@ const double kMin[12] = {5, 2, 3.5, 4.5, 2, 4, 2, 4.5, 3.5, 2, 1.5, 4};
 //
 // HERKUNFT UND LIZENZ: Der Code jenes Projekts steht unter MIT, die Profilwerte sind
 // laut seiner CREDITS.txt aber aus CC-BY-SA-4.0-Daten abgeleitet und werden "offered
-// under the same terms". Fuer den privaten Gebrauch auf eigenen Rechnern spielt das
-// keine Rolle (ShareAlike greift erst bei Weitergabe an Dritte) - der Nutzer hat das am
-// 1.12.2026 so entschieden. DESHALB IST DIESES PROFIL NICHT DER STANDARD: Wird die exe
-// doch einmal weitergegeben, genuegt es, [analyse] tonartprofil wieder auf 0 zu stellen,
-// und es sind keine fremden Daten mehr enthalten.
+// under the same terms". Die beiden Zahlenreihen kMaj2 und kMin2 stehen deshalb unter
+// CC BY-SA 4.0 und NICHT unter der MIT-Lizenz des uebrigen Codes; Quellen und Urheber
+// nennt THIRD-PARTY-NOTICES.md. Das Profil ist der Standard. [analyse] tonartprofil=0
+// schaltet es ab, entfernt die Zahlen aber nicht aus der exe.
 //
 // Der auffaellige Unterschied ist die FLACHHEIT: Bei Temperley steht der Grundton zur
 // schwaechsten Stufe wie 5 zu 1,5, hier nur wie 0,128 zu 0,062.

@@ -260,10 +260,11 @@ liegt sie bei 0,5 bis 0,6. **Gemessen an den Testliedern: alle liegen bei −2 b
 also exakt auf 440 Hz.** Die Korrektur ändert an ihnen nichts und ist reine Absicherung
 für fremdes Material; die Fehlerkennungen haben eine andere Ursache (siehe unten).
 
-Lizenzlage zu `ifeelvoid/keyfinder` (geprüft 1.12.2026): Der Code steht unter MIT, also
-unproblematisch. **Die Tonart-Profile dieses Projekts dagegen sind laut seiner
-`CREDITS.txt` aus CC-BY-SA-Daten abgeleitet und „offered under the same terms“** – sie
-wurden deshalb nicht übernommen. Das Projekt nutzt ebenfalls FFT mit Peak-Interpolation
+Lizenzlage zu `ifeelvoid/keyfinder` (berichtigt 29.12.2026): Der Code steht unter MIT.
+**Die Tonart-Profile dagegen sind laut `packaging/CREDITS.txt` aus CC-BY-SA-Daten
+abgeleitet.** Hier stand lange, sie seien nicht übernommen – das galt nur anfangs. Profil 1
+ist seit Abschnitt 13 der Messwerte Standard und damit auch veröffentlicht; gekennzeichnet
+ist es in `THIRD-PARTY-NOTICES.md`. Das Projekt nutzt ebenfalls FFT mit Peak-Interpolation
 statt CQT, dämpft Transienten ähnlich und entscheidet über Segmente mit Softmax-Abstimmung
 statt über eine EMA.
 - Alle 500 ms für alle 24 Tonarten: **Bewertung = Pearson-Korrelation mit Temperley-Profil + 1,5 × Anteil des Grundtons im Bass**.

@@ -55,7 +55,7 @@ bool Config::load(const std::string& path) {
 // Datei nach dem ersten Speichern aus der Seite heraus nicht mehr selbsterklärend.
 static const char* commentFor(const std::string& key) {
     if (key == "analyse.kickempfindlichkeit") return "Kick-Empfindlichkeit 0..100 (Starteinstellung der Browser-Version: 22)";
-    if (key == "analyse.tonartprofil") return "Tonartprofil: 1 = aus ifeelvoid/keyfinder (10 von 12 Testliedern richtig), 0 = Temperley (8 von 12) - vor einer Weitergabe der exe auf 0 stellen, siehe README";
+    if (key == "analyse.tonartprofil") return "Tonartprofil: 1 = aus ifeelvoid/keyfinder (10 von 12 Testliedern richtig), 0 = Temperley (8 von 12). Profil 1 steht unter CC BY-SA 4.0, siehe THIRD-PARTY-NOTICES.md";
     if (key == "analyse.kadenz") return "Gewicht der Akkordfolge für die Tonart in Prozent (0 = aus)";
     if (key == "analyse.akkorddauer") return "Gewicht der Akkorddauer für die Tonart in Prozent (60 = Standard, 0 = aus)";
     if (key == "analyse.abschnittsempfindlichkeit") return "Empfindlichkeit für Abschnittswechsel 0..100 (Standard 50)";

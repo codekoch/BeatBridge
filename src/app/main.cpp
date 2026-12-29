@@ -314,8 +314,8 @@ int main(int argc, char** argv) {
         // Grundton-Sicherheit als gleichwertig gelten (Paralleltonarten senden dieselbe Note)
         an->setKeyRelativeMajor(cfg.flag("deluge.mollalsdur", true));
         // Tonartprofil und Kadenz-Kriterium (beide an zwölf Liedern gemessen, siehe
-        // docs/stufe1_messwerte.md). Das Profil 1 stammt aus einem fremden Projekt und
-        // ist deshalb nicht der Standard – Begründung in key_detector.cpp.
+        // docs/stufe1_messwerte.md). Das Profil 1 ist der Standard; seine Zahlen stammen
+        // aus einem fremden Projekt (CC BY-SA 4.0, siehe THIRD-PARTY-NOTICES.md).
         an->setKeyProfile(static_cast<int>(cfg.num("analyse.tonartprofil", 1)));
         an->setKeyCadenceWeight(cfg.num("analyse.kadenz", 0) / 100.0);
         an->setKeyDurationWeight(cfg.num("analyse.akkorddauer", 60) / 100.0);
